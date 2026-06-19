@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gacha Spinner</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            background-color: #f0f2f5;
+            padding: 50px;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: inline-block;
+            min-width: 300px;
+        }
+        #result {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 20px 0;
+            height: 50px;
+            color: #333;
+        }
+        button {
+            padding: 12px 25px;
+            font-size: 1rem;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Spin Berhadiah (Asli)</h2>
+    <div id="result">- Klik tombol untuk Spin -</div>
+    <button id="spinBtn" onclick="mulaiSpin()">Spin</button>
+</div>
+
+<script>
+const hadiah = [
+    { nominal: "50.000", peluang: 1 },
+    { nominal: "20.000", peluang: 4 },
+    { nominal: "10.000", peluang: 5 },
+    { nominal: "5.000", peluang: 10 },
+    { nominal: "0", peluang: 80 }
+];
+
+function tentukanHasil() {
+    let angka = Math.random() * 100;
+    let total = 0;
+
+    for (let item of hadiah) {
+        total += item.peluang;
+
+        if (angka < total) {
+            return item.nominal;
+        }
+    }
+
+    return "0";
+}
+
+function mulaiSpin() {
+    const btn = document.getElementById("spinBtn");
+    const resultDiv = document.getElementById("result");
+    const opsi = hadiah.map(item => item.nominal);
+
+    btn.disabled = true;
+
+    const interval = setInterval(() => {
+        const acak = opsi[Math.floor(Math.random() * opsi.length)];
+        resultDiv.innerText = acak;
+        resultDiv.style.color = "#888";
+    }, 100);
+
+    setTimeout(() => {
+        clearInterval(interval);
+
+        const hasilAkhir = tentukanHasil();
+
+        resultDiv.innerText = `Rp ${hasilAkhir}`;
+        resultDiv.style.color = hasilAkhir === "0" ? "#666" : "#ff4757";
+
+        btn.disabled = false;
+    }, 1500);
+}
+</script>
